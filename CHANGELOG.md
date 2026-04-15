@@ -1,69 +1,69 @@
 # Changelog
 
-이 프로젝트는 [Semantic Versioning](https://semver.org/)을 따릅니다.
+This project follows [Semantic Versioning](https://semver.org/).
 
 ## [1.2.0] - 2026-04-08
 
 ### Changed
 
-- **CLAUDE.md 등록 정책 간소화 (중복 제거)** — Phase 5-4 "컨텍스트 등록"을 "포인터 등록"으로 전환. 에이전트 목록·스킬 목록·디렉토리 구조·실행 규칙 상세를 CLAUDE.md에서 제거하고 **트리거 규칙 + 변경 이력**만 남김. 에이전트/스킬 목록은 `.claude/agents/`, `.claude/skills/` 및 오케스트레이터 스킬에서 단일 출처로 관리
-- **Phase 3/4 임시 동기화 단계 삭제** — CLAUDE.md 동기화 부담을 줄이기 위해 Phase 3/4의 임시 동기화 지시 제거. 최종 포인터 등록은 Phase 5-4에서 1회만 수행
-- **핵심 원칙 3번 재정의** — "CLAUDE.md에 하네스 컨텍스트를 등록한다" → "CLAUDE.md에 하네스 포인터를 등록한다"
-- **CLAUDE.md vs 오케스트레이터 역할 분담표 삭제** — 포인터 정책으로 단순화되어 표 자체가 불필요해짐
+- Simplified the `CLAUDE.md` registration policy by replacing full context registration with pointer registration. `CLAUDE.md` now keeps only trigger rules and change history; agent lists, skill lists, directory structure, and detailed execution rules remain in `.claude/agents/`, `.claude/skills/`, and the orchestrator skill as the single source of truth.
+- Removed the temporary sync step from Phases 3 and 4. Final pointer registration now happens once in Phase 5-4.
+- Reframed core principle 3 from "register harness context in `CLAUDE.md`" to "register a harness pointer in `CLAUDE.md`."
+- Removed the `CLAUDE.md` vs orchestrator responsibility table because the pointer policy makes it unnecessary.
 
 ### Added
 
-- **Phase 2-1: 하이브리드 실행 모드** — 에이전트 팀 / 서브 에이전트에 더해 Phase별로 모드를 섞는 하이브리드 패턴 추가. 자주 쓰이는 조합(병렬 수집→합의 통합, 팀 생성→검증, Phase 간 팀 재구성) 명시
-- **Phase 2-1 실행 모드 비교표** — 팀/서브/하이브리드 3종 특성 및 의사결정 순서 3단계 제공
-- **Phase 5-0 하이브리드 오케스트레이터 패턴** — 하이브리드 구성 시 각 Phase 상단에 실행 모드를 명시하는 규칙
-- **Phase 5-1 반환값 기반 데이터 전달** — 서브 에이전트 모드 전용 데이터 전달 전략 추가 (기존 메시지/태스크/파일 + 반환값)
-- **Phase 5-1 권장 조합 (서브/하이브리드)** — 팀 모드 외 서브 모드와 하이브리드에서의 데이터 전달 권장 조합 명시
+- Added Phase 2-1 hybrid execution mode, mixing Agent Teams and Subagents by phase. Documented common combinations such as parallel gathering -> consensus integration, team generation -> independent verification, and phase-by-phase team reconfiguration.
+- Added a Phase 2-1 execution mode comparison table covering Team, Subagent, and Hybrid modes plus a three-step decision sequence.
+- Added a Phase 5-0 hybrid orchestrator pattern that requires each phase to declare its execution mode explicitly.
+- Added return-value-based data passing for Subagent mode in Phase 5-1 alongside message, task, and file-based strategies.
+- Added recommended data-passing combinations for Subagent and Hybrid flows in Phase 5-1.
 
 ## [1.1.0] - 2026-04-05
 
 ### Added
 
-- **Phase 0: 현황 감사** — 트리거 시 기존 하네스 상태를 먼저 확인하고 신규 구축/기존 확장/운영·유지보수 3분기로 라우팅
-- **기존 확장 Phase 선택 매트릭스** — 에이전트 추가/스킬 추가/아키텍처 변경별 필요 Phase를 명시한 결정표
-- **Phase 3/4 CLAUDE.md 임시 동기화** — 에이전트·스킬 생성 직후 CLAUDE.md에 즉시 반영 (세션 중단 내성)
-- **Phase 5-4: CLAUDE.md 하네스 컨텍스트 등록** — 에이전트 팀 구조·스킬 목록·실행 규칙·디렉토리 구조·변경 이력을 기록. CLAUDE.md vs 오케스트레이터 역할 분담표 포함
-- **Phase 5-5: 후속 작업 지원** — 오케스트레이터 description에 후속 키워드 필수 포함, Phase 0 컨텍스트 확인 단계로 초기/부분재실행/새실행 자동 판별
-- **Phase 5 오케스트레이터 수정 경로** — 기존 확장 시 오케스트레이터를 새로 만들지 않고 수정하는 가이드
-- **Phase 7: 하네스 진화 메커니즘** — 실행 후 피드백 수집 → 피드백 유형별 수정 대상 매핑 → 변경 이력 기록 → 자동 진화 트리거
-- **Phase 7-5: 운영/유지보수 워크플로우** — 현황 감사→점진적 수정→CLAUDE.md 동기화→변경 검증 4단계
-- **description에 운영/유지보수 트리거** — '하네스 점검', '하네스 감사', '하네스 현황', '에이전트/스킬 동기화' 키워드
-- **산출물 체크리스트 강화** — CLAUDE.md 동기화 완료, 변경 이력 기록, Phase 0 컨텍스트 확인 항목 추가
-- 오케스트레이터 템플릿에 Phase 0 (컨텍스트 확인) 추가 — 에이전트 팀/서브 에이전트 모드 모두 적용
-- 오케스트레이터 description 템플릿에 후속 작업 키워드 패턴 포함
+- Added Phase 0 state audit to inspect the current harness before execution and route into new build, existing expansion, or maintenance flows.
+- Added an expansion-phase selection matrix that states which phases are required for agent additions, skill additions, and architecture changes.
+- Added temporary `CLAUDE.md` sync during Phases 3 and 4 so agent and skill creation was reflected immediately if a session stopped mid-run.
+- Added Phase 5-4 harness context registration in `CLAUDE.md`, including team structure, skill list, execution rules, directory structure, and change history, along with a `CLAUDE.md` vs orchestrator responsibility table.
+- Added Phase 5-5 follow-up support by requiring follow-up keywords in orchestrator descriptions and a context check step that distinguishes initial runs, partial reruns, and new runs.
+- Added guidance for updating an existing orchestrator instead of recreating it during incremental expansion.
+- Added a Phase 7 harness evolution loop: collect feedback, map it to the correct artifact, record the change, and trigger further evolution when patterns repeat.
+- Added a Phase 7-5 maintenance workflow with four steps: audit, incremental change, `CLAUDE.md` sync, and verification.
+- Added maintenance trigger keywords to the skill description, including harness audit, harness status, and agent/skill synchronization requests.
+- Expanded the deliverables checklist to include `CLAUDE.md` sync completion, change history updates, and Phase 0 context checks.
+- Added Phase 0 context checking to the orchestrator template for both Agent Team and Subagent modes.
+- Added follow-up keyword patterns to the orchestrator description template.
 
 ### Changed
 
-- 핵심 원칙 2개 → 4개로 확장 (CLAUDE.md 등록, 진화 시스템 추가)
-- **"진화 로그" → "변경 이력" 통일** — 이름과 스키마(4컬럼: 날짜/변경내용/대상/사유)를 전 섹션에서 일원화
-- **Phase 1 Step 3** — Phase 0 감사 결과를 기반으로 충돌 분석하도록 변경 (중복 제거)
-- **5-4 CLAUDE.md 템플릿 코드 블록** — 중첩 렌더링 깨짐 수정 (3백틱→4백틱)
-- **역할 분담표 확장** — 스킬 목록, 디렉토리 구조, 변경 이력 행 추가
-- **오케스트레이터 템플릿** — Phase 0 컨텍스트 확인 단계, 후속 작업 키워드 가이드 추가
+- Expanded the core principles from two to four by adding `CLAUDE.md` registration and harness evolution.
+- Standardized terminology from "evolution log" to "change history" everywhere, including the four-column schema: date, change, target, and reason.
+- Updated Phase 1 Step 3 so conflict analysis is based on Phase 0 audit results, removing duplicated guidance.
+- Fixed nested rendering in the Phase 5-4 `CLAUDE.md` template by changing the sample block from triple backticks to quadruple backticks.
+- Expanded the responsibility table with skill list, directory structure, and change history rows.
+- Extended the orchestrator template with a Phase 0 context check and follow-up keyword guidance.
 
 ## [1.0.1] - 2026-03-28
 
 ### Changed
 
-- SKILL.md ↔ references 간 중복 내용 제거 (330줄 → 285줄)
-  - Phase 2-1: 실행 모드 비교표/불릿 → 핵심 원칙 + agent-design-patterns.md 포인터
-  - Phase 2-3: 에이전트 분리 기준 불릿 → 4축 요약 + agent-design-patterns.md 포인터
-  - Phase 3: 에이전트 정의 템플릿 코드블록 → 필수 섹션 나열 + references 포인터
-  - Phase 5-2: 에러 핸들링 5행 테이블 → 핵심 원칙 + orchestrator-template.md 포인터
+- Removed duplicated material between `SKILL.md` and the reference docs (330 lines -> 285 lines).
+  - Phase 2-1 now points to `agent-design-patterns.md` for the full execution mode table and detailed bullets.
+  - Phase 2-3 now uses a four-axis summary plus a pointer to `agent-design-patterns.md`.
+  - Phase 3 now lists required agent definition sections and points to the reference templates instead of embedding the full template.
+  - Phase 5-2 now keeps the core error-handling principles in `SKILL.md` and points to `orchestrator-template.md` for the full strategy table.
 
 ## [1.0.0] - 2026-03-27
 
 ### Added
 
-- 6 Phase 워크플로우 기반 하네스 구성 메타 스킬
-- 6가지 에이전트 아키텍처 패턴 (파이프라인, 팬아웃/팬인, 전문가 풀, 생성-검증, 감독자, 계층적 위임)
-- 에이전트 팀 / 서브 에이전트 실행 모드 지원
-- Progressive Disclosure 기반 스킬 생성 가이드
-- 오케스트레이터 템플릿 (에이전트 팀 모드 + 서브 에이전트 모드)
-- QA 에이전트 통합 가이드 (실제 프로젝트 7개 버그 사례 기반)
-- 스킬 테스트/평가 방법론 (With-skill vs Without-skill 비교)
-- 실전 팀 구성 예시 5종 (리서치, 소설, 웹툰, 코드리뷰, 마이그레이션)
+- 6-phase harness-building meta-skill workflow.
+- Six agent architecture patterns: Pipeline, Fan-out/Fan-in, Expert Pool, Producer-Reviewer, Supervisor, and Hierarchical Delegation.
+- Support for Agent Team and Subagent execution modes.
+- Progressive Disclosure guidance for skill generation.
+- Orchestrator templates for Agent Team mode and Subagent mode.
+- QA agent integration guide based on seven real bugs found in a production project.
+- Skill testing and evaluation methodology, including with-skill vs without-skill comparison.
+- Five real-world team configuration examples: research, novel writing, webtoon production, code review, and migration.
