@@ -1,0 +1,19 @@
+{
+  "name": "harness",
+  "description": "Agent Team & Skill Architect — a meta-skill that designs agent teams, defines specialized agents, and generates the skills they use for your domain or project.",
+  "version": "1.2.0",
+  "author": {
+    "name": "robin",
+    "url": "https://github.com/revfactory"
+  },
+  "homepage": "https://github.com/revfactory/harness",
+  "repository": "https://github.com/revfactory/harness",
+  "license": "Apache-2.0",
+  "keywords": [
+    "harness",
+    "agent-team",
+    "skill-architect",
+    "meta-skill",
+    "orchestration"
+  ]
+}
